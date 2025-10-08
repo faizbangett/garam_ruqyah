@@ -1,23 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+﻿import React, { useState } from "react";
+import Header from "./header";
+import Footer from "./Footer";
+import SalesCatalog from "./SalesCatalog";
+import Contact from "./Contact";
+import MainContent from "./MainContent";
+import About from "./About";
+import "./App.css";
+import "./styles.css";
 
 function App() {
+  const [currentPage, setCurrentPage] = useState("home");
+
+  const navigateTo = (page) => {
+    setCurrentPage(page);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Header currentPage={currentPage} navigateTo={navigateTo} />
+
+      {currentPage === "home" && (
+        <MainContent userStatus="premium" navigateTo={navigateTo} />
+      )}
+      {currentPage === "about" && <About />}
+      {currentPage === "catalog" && <SalesCatalog />}
+      {currentPage === "contact" && <Contact />}
+      <Footer />
     </div>
   );
 }
